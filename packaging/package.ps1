@@ -110,8 +110,8 @@ $installedTargets = (& rustup target list --installed) | ForEach-Object { $_.Tri
 $packages = New-Object System.Collections.Generic.List[object]
 
 foreach ($target in $Targets) {
-    $isWindows = $target -like "*windows*"
-    $binName = if ($isWindows) { "installer.exe" } else { "installer" }
+    $targetIsWindows = $target -like "*windows*"
+    $binName = if ($targetIsWindows) { "installer.exe" } else { "installer" }
 
     if (-not $SkipBuild) {
         if ($installedTargets -contains $target) {
@@ -156,14 +156,14 @@ foreach ($target in $Targets) {
     }
     New-Item -ItemType Directory -Force -Path $stage, (Join-Path $stage "payload"), (Join-Path $stage "config") | Out-Null
 
-    $installerOutName = if ($isWindows) { "openclaw-installer.exe" } else { "openclaw-installer" }
+    $installerOutName = if ($targetIsWindows) { "openclaw-installer.exe" } else { "openclaw-installer" }
     Copy-Item -LiteralPath $builtBin -Destination (Join-Path $stage $installerOutName) -Force
     Copy-Item -LiteralPath $payloadZip -Destination (Join-Path $stage "payload\\openclaw-runtime.zip") -Force
     if (Test-Path $uiConfigPath) {
         Copy-Item -LiteralPath $uiConfigPath -Destination (Join-Path $stage "config\\ui.toml") -Force
     }
 
-    if ($isWindows) {
+    if ($targetIsWindows) {
         @'
 @echo off
 setlocal
@@ -237,7 +237,7 @@ exec "$BASE/openclaw-installer" "$@"
         }
     }
 
-    $packageName = if ($isWindows) {
+    $packageName = if ($targetIsWindows) {
         "openclaw-offline-$target-v$Version.zip"
     }
     else {
@@ -248,7 +248,7 @@ exec "$BASE/openclaw-installer" "$@"
         Remove-Item -LiteralPath $packagePath -Force
     }
 
-    if ($isWindows) {
+    if ($targetIsWindows) {
         Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $packagePath -CompressionLevel Optimal -Force
     }
     else {

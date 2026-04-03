@@ -1,0 +1,10 @@
+{
+  "name": "openclaw-download-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/server.ts",
+    "serve": "bun run src/server.ts",
+    "build": "bun run scripts/build.ts"
+  }
+}

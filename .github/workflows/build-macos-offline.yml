@@ -1,0 +1,64 @@
+name: Build macOS Offline Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version, e.g. 1.0.11"
+        required: true
+        default: "1.0.10"
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 1
+
+      - name: Setup Rust targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install GNU tar
+        run: |
+          brew update
+          brew install gnu-tar
+          echo "/opt/homebrew/opt/gnu-tar/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "/usr/local/opt/gnu-tar/libexec/gnubin" >> "$GITHUB_PATH"
+
+      - name: Validate startup payload
+        run: |
+          if [ ! -d "payload/openclaw-startup" ]; then
+            echo "payload/openclaw-startup not found"
+            exit 1
+          fi
+          if [ -z "$(find payload/openclaw-startup -type f | head -n 1)" ]; then
+            echo "payload/openclaw-startup is empty"
+            exit 1
+          fi
+
+      - name: Build macOS offline packages
+        shell: pwsh
+        run: |
+          ./packaging/package.ps1 -Version "${{ github.event.inputs.version }}" -Targets aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: openclaw-macos-offline-${{ github.event.inputs.version }}
+          if-no-files-found: error
+          path: |
+            dist/release/openclaw-offline-aarch64-apple-darwin-v${{ github.event.inputs.version }}.tar.gz
+            dist/release/openclaw-offline-x86_64-apple-darwin-v${{ github.event.inputs.version }}.tar.gz
+            web/public/downloads/manifest.json

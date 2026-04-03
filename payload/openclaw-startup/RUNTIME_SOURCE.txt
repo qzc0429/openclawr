@@ -1,0 +1,6 @@
+﻿Runtime payload source:
+- OpenClaw module: C:\Users\Lenovo\AppData\Local\OpenClaw\openclaw
+- Windows node: C:\Users\Lenovo\AppData\Local\OpenClaw\node\node.exe
+- Linux node: node-v22.22.2-linux-x64
+- macOS arm64 node: node-v22.22.2-darwin-arm64
+- macOS x64 node: node-v22.22.2-darwin-x64

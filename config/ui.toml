@@ -1,0 +1,4 @@
+app_name = "OpenClaw"
+welcome = "OpenClaw 一键离线安装程序"
+success = "OpenClaw 安装完成。"
+confirm_before_install = true

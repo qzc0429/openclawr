@@ -1,0 +1,7 @@
+installer/target/
+dist/build/
+dist/release/
+dist/assets/
+web/node_modules/
+web/public/downloads/*.zip
+web/public/downloads/*.tar.gz

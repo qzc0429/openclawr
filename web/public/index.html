@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenClaw 下载中心</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <p class="kicker" id="site-kicker">OpenClaw Offline</p>
+        <h1 id="site-title">OpenClaw 下载中心</h1>
+        <p id="site-subtitle">根据你的系统自动推荐离线安装包。</p>
+      </section>
+
+      <section class="card">
+        <h2>推荐下载</h2>
+        <p id="detected-os">正在识别系统...</p>
+        <a id="recommended-link" class="btn disabled" href="#" aria-disabled="true">加载中...</a>
+      </section>
+
+      <section class="card">
+        <h2>全部安装包</h2>
+        <ul id="package-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+  </html>

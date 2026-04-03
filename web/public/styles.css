@@ -1,0 +1,85 @@
+:root {
+  --bg-a: #f7f5ea;
+  --bg-b: #d7efe0;
+  --card: #ffffffcc;
+  --text: #1c2a25;
+  --muted: #52635c;
+  --accent: #2b7a57;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  background: linear-gradient(140deg, var(--bg-a), var(--bg-b));
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.hero {
+  margin-bottom: 18px;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 6px 0 12px;
+  font-size: clamp(28px, 4vw, 46px);
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.card {
+  margin-top: 14px;
+  background: var(--card);
+  backdrop-filter: blur(5px);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #ffffff;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--accent);
+  font-weight: 600;
+}
+
+.btn.disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+li {
+  margin: 8px 0;
+}
+
+a {
+  color: var(--accent);
+}

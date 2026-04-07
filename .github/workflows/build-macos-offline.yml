@@ -4,61 +4,62 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Package version, e.g. 1.0.11"
+        description: "Version to package, for example 1.0.10"
         required: true
-        default: "1.0.10"
-
-permissions:
-  contents: read
+        type: string
 
 jobs:
-  build-macos:
+  build-macos-offline:
     runs-on: macos-latest
+    permissions:
+      contents: read
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           lfs: true
-          fetch-depth: 1
 
-      - name: Setup Rust targets
+      - name: Pull Git LFS files
+        run: git lfs pull
+
+      - name: Verify payload exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -d "payload/openclaw-startup" ]; then
+            echo "payload/openclaw-startup is missing."
+            exit 1
+          fi
+          if ! find "payload/openclaw-startup" -type f -print -quit | grep -q .; then
+            echo "payload/openclaw-startup is empty."
+            exit 1
+          fi
+
+      - name: Set up Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-darwin,x86_64-apple-darwin
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install GNU tar
-        run: |
-          brew update
-          brew install gnu-tar
-          echo "/opt/homebrew/opt/gnu-tar/libexec/gnubin" >> "$GITHUB_PATH"
-          echo "/usr/local/opt/gnu-tar/libexec/gnubin" >> "$GITHUB_PATH"
-
-      - name: Validate startup payload
-        run: |
-          if [ ! -d "payload/openclaw-startup" ]; then
-            echo "payload/openclaw-startup not found"
-            exit 1
-          fi
-          if [ -z "$(find payload/openclaw-startup -type f | head -n 1)" ]; then
-            echo "payload/openclaw-startup is empty"
-            exit 1
-          fi
-
       - name: Build macOS offline packages
         shell: pwsh
         run: |
-          ./packaging/package.ps1 -Version "${{ github.event.inputs.version }}" -Targets aarch64-apple-darwin,x86_64-apple-darwin
+          ./packaging/package.ps1 `
+            -Version "${{ inputs.version }}" `
+            -Targets aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Prepare build artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .artifacts/macos-offline
+          cp "dist/release/openclaw-offline-aarch64-apple-darwin-v${{ inputs.version }}.tar.gz" .artifacts/macos-offline/
+          cp "dist/release/openclaw-offline-x86_64-apple-darwin-v${{ inputs.version }}.tar.gz" .artifacts/macos-offline/
+          cp "web/public/downloads/manifest.json" .artifacts/macos-offline/
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: openclaw-macos-offline-${{ github.event.inputs.version }}
+          name: macos-offline-v${{ inputs.version }}
+          path: .artifacts/macos-offline
           if-no-files-found: error
-          path: |
-            dist/release/openclaw-offline-aarch64-apple-darwin-v${{ github.event.inputs.version }}.tar.gz
-            dist/release/openclaw-offline-x86_64-apple-darwin-v${{ github.event.inputs.version }}.tar.gz
-            web/public/downloads/manifest.json

@@ -1,19 +1,31 @@
-﻿{
-    "app":  "openclaw",
-    "version":  "1.0.10",
-    "generated_at":  "2026-04-03T09:20:00",
-    "packages":  [
-                     {
-                         "target":  "x86_64-pc-windows-msvc",
-                         "file":  "openclaw-offline-x86_64-pc-windows-msvc-v1.0.10.zip",
-                         "sha256":  "195bf2dcf5cedd90ebaa315e70f672b819ce591920f9e5b45cd19c66f4d09884",
-                         "size":  404544243
-                     },
-                     {
-                         "target":  "x86_64-unknown-linux-musl",
-                         "file":  "openclaw-offline-x86_64-unknown-linux-musl-v1.0.10.tar.gz",
-                         "sha256":  "5eb1224a3ac39830b21a67dd55e57ea2aa3a9daaecde6e5cdb104189e76074d6",
-                         "size":  404661226
-                     }
-                 ]
+{
+  "app": "openclaw",
+  "version": "mixed",
+  "generated_at": "2026-04-07T16:00:00",
+  "packages": [
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "file": "openclaw-offline-x86_64-pc-windows-msvc-v1.0.10.zip",
+      "sha256": "195bf2dcf5cedd90ebaa315e70f672b819ce591920f9e5b45cd19c66f4d09884",
+      "size": 404544243
+    },
+    {
+      "target": "x86_64-unknown-linux-musl",
+      "file": "openclaw-offline-x86_64-unknown-linux-musl-v1.0.0.tar.gz",
+      "sha256": "227ea4bfeb16072f6689b3681c31567f733e831a335bd6692e2e8ef3d68bae7f",
+      "size": 404740155
+    },
+    {
+      "target": "aarch64-apple-darwin",
+      "file": "openclaw-offline-aarch64-apple-darwin-v1.0.10.tar.gz",
+      "sha256": "459c4bbef1b31b3d920ab0a73f3b6b1e100b3c4961b1c3525d19ba2a09aaf393",
+      "size": 404402197
+    },
+    {
+      "target": "x86_64-apple-darwin",
+      "file": "openclaw-offline-x86_64-apple-darwin-v1.0.10.tar.gz",
+      "sha256": "fbb56bbf5ca92ad06533bca48b7a0bfa5c6bfbe1f6ce90d1d35278d9b93f9bf1",
+      "size": 404434683
+    }
+  ]
 }
